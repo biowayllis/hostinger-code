@@ -1,17 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
-
-const WayllisLogo = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M16 2L27.8564 9V23L16 30L4.14359 23V9L16 2Z" stroke="currentColor" strokeWidth="1.5" className="text-accent" />
-    <path d="M16 7L22 10.5V17.5C22 20.5 19.5 23 16 25C12.5 23 10 20.5 10 17.5V10.5L16 7Z" fill="currentColor" className="text-accent opacity-20" />
-    <path d="M16 7L22 10.5V17.5C22 20.5 19.5 23 16 25C12.5 23 10 20.5 10 17.5V10.5L16 7Z" stroke="currentColor" strokeWidth="1.2" className="text-accent" />
-    <circle cx="16" cy="15" r="2" fill="currentColor" className="text-secondary" />
-    <line x1="16" y1="15" x2="16" y2="11" stroke="currentColor" strokeWidth="1.5" className="text-secondary opacity-60" />
-    <line x1="16" y1="15" x2="19" y2="17" stroke="currentColor" strokeWidth="1.5" className="text-secondary opacity-60" />
-    <line x1="16" y1="15" x2="13" y2="17" stroke="currentColor" strokeWidth="1.5" className="text-secondary opacity-60" />
-  </svg>
-);
+import Logo from "@/components/Logo";
 
 const Footer = () => {
   return (
@@ -20,13 +9,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <WayllisLogo />
-              <div className="flex flex-col leading-tight">
-                <span className="text-xl font-display font-bold tracking-tight">WAYLLIS</span>
-                <span className="text-[10px] font-medium text-accent tracking-[0.2em] -mt-1">SYSTEMS</span>
-              </div>
-            </div>
+            <Logo variant="full" theme="dark" className="mb-4" />
             <p className="text-primary-foreground/70 text-sm">
               Comprehensive IT services and cybersecurity solutions for a safer digital future.
             </p>
