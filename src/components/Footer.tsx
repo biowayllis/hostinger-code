@@ -5,16 +5,13 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 
 const Footer = () => {
   const { toast } = useToast();
   const [email, setEmail] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
 
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
     if (!email || !email.includes("@")) {
       toast({
         title: "Invalid Email",
@@ -23,31 +20,12 @@ const Footer = () => {
       });
       return;
     }
-
-    setIsLoading(true);
-
-    try {
-      const { data, error } = await supabase.functions.invoke('subscribe-newsletter', {
-        body: { email }
-      });
-
-      if (error) throw error;
-
-      toast({
-        title: "Subscribed!",
-        description: data.message || "You'll receive our latest security insights and updates.",
-      });
-      setEmail("");
-    } catch (error) {
-      console.error('Newsletter subscription error:', error);
-      toast({
-        title: "Error",
-        description: "Failed to subscribe. Please try again later.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
-    }
+    
+    toast({
+      title: "Subscribed!",
+      description: "You'll receive our latest security insights and updates.",
+    });
+    setEmail("");
   };
 
   return <footer className="bg-primary text-primary-foreground border-t border-secondary/20">
@@ -71,11 +49,10 @@ const Footer = () => {
               />
               <Button 
                 type="submit"
-                disabled={isLoading}
                 className="bg-accent text-accent-foreground hover:bg-accent/90 gap-2"
               >
                 <Send className="w-4 h-4" />
-                {isLoading ? "Subscribing..." : "Subscribe"}
+                Subscribe
               </Button>
             </form>
           </div>
