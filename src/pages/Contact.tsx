@@ -96,7 +96,7 @@ const Contact = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-primary-foreground mb-1">Location</h3>
-                        <p className="text-primary-foreground/80">Houston, Texas, USA</p>
+                        <p className="text-primary-foreground/80">Navasota, Texas, USA</p>
                       </div>
                     </div>
                   </CardContent>
