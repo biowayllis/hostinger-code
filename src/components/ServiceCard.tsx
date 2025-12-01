@@ -13,16 +13,16 @@ interface ServiceCardProps {
 
 const ServiceCard = ({ icon: Icon, title, description, features, link }: ServiceCardProps) => {
   return (
-    <Card className="group border-border hover:border-accent transition-all duration-300 hover:shadow-glow-accent bg-card h-full">
+    <Card className="group border-secondary/30 hover:border-secondary transition-all duration-300 hover:shadow-glow-primary bg-primary/40 backdrop-blur-sm h-full">
       <CardContent className="p-6 flex flex-col h-full">
-        <div className="mb-4 inline-block p-3 bg-accent/10 rounded-lg group-hover:bg-accent/20 transition-colors w-fit">
+        <div className="mb-4 inline-block p-3 bg-accent/20 rounded-lg group-hover:bg-accent/30 transition-colors w-fit">
           <Icon className="w-8 h-8 text-accent" />
         </div>
-        <h3 className="text-xl font-display font-semibold mb-3 text-card-foreground">{title}</h3>
-        <p className="text-muted-foreground mb-4">{description}</p>
+        <h3 className="text-xl font-display font-semibold mb-3 text-primary-foreground">{title}</h3>
+        <p className="text-primary-foreground/90 mb-4">{description}</p>
         <ul className="space-y-2 mb-6 flex-grow">
           {features.map((feature, index) => (
-            <li key={index} className="flex items-start gap-2 text-sm text-muted-foreground">
+            <li key={index} className="flex items-start gap-2 text-sm text-primary-foreground/80">
               <span className="text-accent mt-1">▸</span>
               <span>{feature}</span>
             </li>
