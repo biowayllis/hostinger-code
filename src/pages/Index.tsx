@@ -69,13 +69,28 @@ const Index = () => {
       </Hero>
 
       {/* Key Feature Pillars */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
+      <section className="relative py-20 bg-gradient-cyber overflow-hidden">
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div 
+            className="absolute inset-0"
+            style={{
+              backgroundImage: 'linear-gradient(hsl(211 100% 50% / 0.1) 1px, transparent 1px), linear-gradient(90deg, hsl(211 100% 50% / 0.1) 1px, transparent 1px)',
+              backgroundSize: '50px 50px',
+            }}
+          />
+        </div>
+        
+        {/* Glow effects */}
+        <div className="absolute top-20 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
+
+        <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-primary-foreground mb-4">
               Our Core Services
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-primary-foreground/90 max-w-2xl mx-auto">
               Comprehensive IT and cybersecurity solutions tailored to protect and empower your organization.
             </p>
           </div>
