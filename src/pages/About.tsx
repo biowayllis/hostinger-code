@@ -84,18 +84,18 @@ const About = () => {
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <Card className="border-secondary/30">
+            <Card className="border-secondary/30 bg-primary/40 backdrop-blur-sm">
               <CardContent className="p-8">
-                <h3 className="text-2xl font-display font-bold text-card-foreground mb-4">Our Mission</h3>
-                <p className="text-muted-foreground text-lg">
+                <h3 className="text-2xl font-display font-bold text-primary-foreground mb-4">Our Mission</h3>
+                <p className="text-primary-foreground/90 text-lg">
                   To deliver secure, scalable, and intelligent IT solutions that protect organizations and enable them to achieve their strategic objectives with confidence.
                 </p>
               </CardContent>
             </Card>
-            <Card className="border-accent/30">
+            <Card className="border-accent/30 bg-primary/40 backdrop-blur-sm">
               <CardContent className="p-8">
-                <h3 className="text-2xl font-display font-bold text-card-foreground mb-4">Our Vision</h3>
-                <p className="text-muted-foreground text-lg">
+                <h3 className="text-2xl font-display font-bold text-primary-foreground mb-4">Our Vision</h3>
+                <p className="text-primary-foreground/90 text-lg">
                   To be the trusted partner that organizations turn to for protecting and powering their digital future in an increasingly complex threat landscape.
                 </p>
               </CardContent>
@@ -124,15 +124,15 @@ const About = () => {
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {values.map((value, index) => (
-              <Card key={index} className="border-border hover:border-secondary transition-all group">
+              <Card key={index} className="border-secondary/30 bg-primary/40 backdrop-blur-sm hover:border-secondary transition-all group hover:scale-[1.02]">
                 <CardContent className="p-6 text-center">
-                  <div className="inline-block p-4 bg-secondary/10 rounded-lg mb-4 group-hover:bg-secondary/20 transition-colors">
-                    <value.icon className="w-10 h-10 text-secondary" />
+                  <div className="inline-block p-4 bg-accent/20 rounded-lg mb-4 group-hover:bg-accent/30 transition-colors">
+                    <value.icon className="w-10 h-10 text-accent" />
                   </div>
-                  <h3 className="text-xl font-display font-semibold text-card-foreground mb-3">
+                  <h3 className="text-xl font-display font-semibold text-primary-foreground mb-3">
                     {value.title}
                   </h3>
-                  <p className="text-muted-foreground">{value.description}</p>
+                  <p className="text-primary-foreground/80">{value.description}</p>
                 </CardContent>
               </Card>
             ))}

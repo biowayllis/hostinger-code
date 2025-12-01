@@ -52,66 +52,66 @@ const Contact = () => {
           <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
             {/* Contact Information */}
             <div>
-              <h2 className="text-3xl font-display font-bold text-foreground mb-6">
+              <h2 className="text-3xl font-display font-bold text-primary-foreground mb-6">
                 Let's Talk About Your IT Security
               </h2>
-              <p className="text-muted-foreground mb-8">
+              <p className="text-primary-foreground/90 mb-8">
                 Whether you need immediate support or want to discuss a long-term IT strategy, our team is here to help. Reach out today for a free consultation.
               </p>
 
               <div className="space-y-6">
-                <Card className="border-border">
+                <Card className="border-secondary/30 bg-primary/40 backdrop-blur-sm hover:border-secondary transition-all hover:scale-[1.02]">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 bg-accent/10 rounded-lg">
+                      <div className="p-3 bg-accent/20 rounded-lg">
                         <Mail className="w-6 h-6 text-accent" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-card-foreground mb-1">Email</h3>
-                        <p className="text-muted-foreground">info@wayllissystems.com</p>
+                        <h3 className="font-semibold text-primary-foreground mb-1">Email</h3>
+                        <p className="text-primary-foreground/80">info@wayllissystems.com</p>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="border-border">
+                <Card className="border-secondary/30 bg-primary/40 backdrop-blur-sm hover:border-secondary transition-all hover:scale-[1.02]">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 bg-accent/10 rounded-lg">
+                      <div className="p-3 bg-accent/20 rounded-lg">
                         <Phone className="w-6 h-6 text-accent" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-card-foreground mb-1">Phone</h3>
-                        <p className="text-muted-foreground">(555) 123-4567</p>
+                        <h3 className="font-semibold text-primary-foreground mb-1">Phone</h3>
+                        <p className="text-primary-foreground/80">(555) 123-4567</p>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="border-border">
+                <Card className="border-secondary/30 bg-primary/40 backdrop-blur-sm hover:border-secondary transition-all hover:scale-[1.02]">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 bg-accent/10 rounded-lg">
+                      <div className="p-3 bg-accent/20 rounded-lg">
                         <MapPin className="w-6 h-6 text-accent" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-card-foreground mb-1">Location</h3>
-                        <p className="text-muted-foreground">Texas, USA</p>
+                        <h3 className="font-semibold text-primary-foreground mb-1">Location</h3>
+                        <p className="text-primary-foreground/80">Texas, USA</p>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="border-border">
+                <Card className="border-secondary/30 bg-primary/40 backdrop-blur-sm hover:border-secondary transition-all hover:scale-[1.02]">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 bg-accent/10 rounded-lg">
+                      <div className="p-3 bg-accent/20 rounded-lg">
                         <Clock className="w-6 h-6 text-accent" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-card-foreground mb-1">Business Hours</h3>
-                        <p className="text-muted-foreground">Monday - Friday: 8:00 AM - 6:00 PM CST</p>
-                        <p className="text-muted-foreground text-sm mt-1">Emergency support available 24/7</p>
+                        <h3 className="font-semibold text-primary-foreground mb-1">Business Hours</h3>
+                        <p className="text-primary-foreground/80">Monday - Friday: 8:00 AM - 6:00 PM CST</p>
+                        <p className="text-primary-foreground/70 text-sm mt-1">Emergency support available 24/7</p>
                       </div>
                     </div>
                   </CardContent>
@@ -120,14 +120,14 @@ const Contact = () => {
             </div>
 
             {/* Contact Form */}
-            <Card className="border-border">
+            <Card className="border-secondary/30 bg-primary/40 backdrop-blur-sm">
               <CardContent className="p-8">
-                <h3 className="text-2xl font-display font-bold text-card-foreground mb-6">
+                <h3 className="text-2xl font-display font-bold text-primary-foreground mb-6">
                   Send Us a Message
                 </h3>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <label className="block text-sm font-medium text-card-foreground mb-2">
+                    <label className="block text-sm font-medium text-primary-foreground mb-2">
                       Name *
                     </label>
                     <Input
@@ -139,7 +139,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-card-foreground mb-2">
+                    <label className="block text-sm font-medium text-primary-foreground mb-2">
                       Email *
                     </label>
                     <Input
@@ -152,7 +152,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-card-foreground mb-2">
+                    <label className="block text-sm font-medium text-primary-foreground mb-2">
                       Phone
                     </label>
                     <Input
@@ -164,7 +164,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-card-foreground mb-2">
+                    <label className="block text-sm font-medium text-primary-foreground mb-2">
                       Service Category
                     </label>
                     <Select value={formData.category} onValueChange={(value) => setFormData({ ...formData, category: value })}>
@@ -183,7 +183,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-card-foreground mb-2">
+                    <label className="block text-sm font-medium text-primary-foreground mb-2">
                       Message *
                     </label>
                     <Textarea
