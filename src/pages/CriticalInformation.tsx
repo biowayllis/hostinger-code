@@ -1,85 +1,85 @@
 import Hero from "@/components/Hero";
 import ServiceCard from "@/components/ServiceCard";
-import { Zap, Shield, Network, AlertTriangle, Radio, Lock } from "lucide-react";
+import { Database, Shield, Lock, FileCheck, Cloud, Eye } from "lucide-react";
 
-const CriticalInfrastructure = () => {
+const CriticalInformation = () => {
   const services = [
     {
-      icon: Zap,
-      title: "ICS/SCADA Security",
-      description: "Protect industrial control systems and supervisory control and data acquisition infrastructure.",
+      icon: Database,
+      title: "Data Classification & Governance",
+      description: "Establish frameworks to identify, categorize, and protect sensitive information assets.",
       features: [
-        "OT network segmentation",
-        "ICS vulnerability assessments",
-        "Anomaly detection and monitoring",
-        "Secure remote access solutions",
-        "Protocol-level security controls",
-        "Asset inventory and management",
-      ],
-    },
-    {
-      icon: Network,
-      title: "High-Availability Infrastructure",
-      description: "Mission-critical IT systems designed for 24/7 uptime and resilience.",
-      features: [
-        "Redundant network architecture",
-        "Failover and load balancing",
-        "Real-time monitoring and alerting",
-        "Performance optimization",
-        "Predictive maintenance",
-        "Geographic redundancy",
+        "Data discovery and mapping",
+        "Classification policies and procedures",
+        "Data ownership and stewardship",
+        "Retention and disposal management",
+        "Information lifecycle governance",
+        "Regulatory compliance alignment",
       ],
     },
     {
       icon: Shield,
-      title: "Compliance & Regulatory Support",
-      description: "Navigate complex regulatory requirements specific to critical infrastructure sectors.",
+      title: "Information Security Management",
+      description: "Comprehensive security controls to protect confidentiality, integrity, and availability of critical data.",
       features: [
-        "NERC CIP compliance",
-        "TSA Pipeline Security Guidelines",
-        "NIST Cybersecurity Framework",
-        "Sector-specific regulations",
-        "Audit readiness and documentation",
-        "Continuous compliance monitoring",
-      ],
-    },
-    {
-      icon: AlertTriangle,
-      title: "Threat Intelligence & Response",
-      description: "Advanced threat detection and rapid incident response for critical operations.",
-      features: [
-        "Sector-specific threat intelligence",
-        "24/7 Security Operations Center (SOC)",
+        "ISO 27001 ISMS implementation",
+        "Security policy development",
+        "Risk assessment and treatment",
+        "Security awareness training",
         "Incident response planning",
-        "Forensic analysis capabilities",
-        "Threat hunting services",
-        "Emergency response coordination",
-      ],
-    },
-    {
-      icon: Radio,
-      title: "Communications Security",
-      description: "Secure, reliable communication systems for emergency and operational needs.",
-      features: [
-        "Encrypted voice and data systems",
-        "Radio frequency security",
-        "Backup communication channels",
-        "Emergency alert systems",
-        "Interoperable communications",
-        "Secure collaboration platforms",
+        "Continuous security monitoring",
       ],
     },
     {
       icon: Lock,
-      title: "Physical-Cyber Convergence",
-      description: "Integrated security approach combining physical and digital protection.",
+      title: "Data Loss Prevention (DLP)",
+      description: "Advanced technologies and processes to prevent unauthorized data exfiltration.",
       features: [
-        "Access control systems integration",
-        "Video surveillance security",
-        "Biometric authentication",
-        "Perimeter security monitoring",
-        "Environmental controls protection",
-        "Physical security information management",
+        "Endpoint DLP deployment",
+        "Network traffic monitoring",
+        "Email and cloud DLP",
+        "USB and removable media controls",
+        "Data masking and tokenization",
+        "Insider threat detection",
+      ],
+    },
+    {
+      icon: FileCheck,
+      title: "Compliance & Audit Support",
+      description: "Navigate complex regulatory requirements for data protection and privacy.",
+      features: [
+        "GDPR and CCPA compliance",
+        "SOC 2 Type II readiness",
+        "HIPAA privacy and security",
+        "PCI DSS data protection",
+        "Evidence collection and documentation",
+        "Third-party audit coordination",
+      ],
+    },
+    {
+      icon: Cloud,
+      title: "Secure Data Storage & Backup",
+      description: "Resilient infrastructure for storing and protecting critical information assets.",
+      features: [
+        "Encrypted data repositories",
+        "Immutable backup solutions",
+        "Geographic redundancy",
+        "Air-gapped backup systems",
+        "Disaster recovery planning",
+        "Business continuity strategies",
+      ],
+    },
+    {
+      icon: Eye,
+      title: "Access Control & Identity Management",
+      description: "Ensure only authorized personnel access sensitive information based on need-to-know principles.",
+      features: [
+        "Role-based access control (RBAC)",
+        "Privileged access management (PAM)",
+        "Multi-factor authentication (MFA)",
+        "Single sign-on (SSO) implementation",
+        "Access certification and review",
+        "Just-in-time access provisioning",
       ],
     },
   ];
@@ -87,10 +87,10 @@ const CriticalInfrastructure = () => {
   return (
     <div>
       <Hero
-        title="Critical Infrastructure Protection"
-        subtitle="Specialized IT and cybersecurity solutions for organizations operating essential services and critical infrastructure."
+        title="Critical Information Protection"
+        subtitle="Specialized security solutions for organizations managing sensitive data, intellectual property, and mission-critical information assets."
         showBackground={true}
-        backgroundTheme="cybersecurity"
+        backgroundTheme="compliance"
       />
 
       <section className="relative py-20 bg-gradient-cyber overflow-hidden">
@@ -109,7 +109,7 @@ const CriticalInfrastructure = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto mb-16 text-center">
             <p className="text-lg text-primary-foreground/90">
-              Critical infrastructure organizations face unique security challenges requiring specialized expertise. Wayllis Systems delivers comprehensive IT and cybersecurity solutions tailored to the demands of energy, utilities, transportation, communications, and other essential services.
+              Organizations handling critical information face evolving threats from data breaches, insider threats, and regulatory non-compliance. Wayllis Systems delivers comprehensive information security solutions tailored to protect your most valuable data assets throughout their lifecycle.
             </p>
           </div>
           
@@ -123,7 +123,7 @@ const CriticalInfrastructure = () => {
         </div>
       </section>
 
-      {/* Critical Infrastructure Sectors */}
+      {/* Critical Information Sectors */}
       <section className="relative py-20 bg-gradient-cyber overflow-hidden">
         {/* Subtle grid pattern */}
         <div className="absolute inset-0 opacity-5">
@@ -140,32 +140,32 @@ const CriticalInfrastructure = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-display font-bold text-primary-foreground mb-8 text-center">
-              Sectors We Serve
+              Industries We Serve
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               <div className="text-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg">
-                <h3 className="text-xl font-display font-semibold text-primary-foreground mb-2">Energy & Utilities</h3>
-                <p className="text-sm text-primary-foreground/80">Power generation, transmission, distribution, water, and wastewater</p>
-              </div>
-              <div className="text-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg">
-                <h3 className="text-xl font-display font-semibold text-primary-foreground mb-2">Transportation</h3>
-                <p className="text-sm text-primary-foreground/80">Aviation, rail, maritime, pipeline, and mass transit systems</p>
-              </div>
-              <div className="text-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg">
-                <h3 className="text-xl font-display font-semibold text-primary-foreground mb-2">Communications</h3>
-                <p className="text-sm text-primary-foreground/80">Telecommunications, internet service providers, broadcast systems</p>
-              </div>
-              <div className="text-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg">
-                <h3 className="text-xl font-display font-semibold text-primary-foreground mb-2">Emergency Services</h3>
-                <p className="text-sm text-primary-foreground/80">911 centers, first responders, emergency management agencies</p>
-              </div>
-              <div className="text-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg">
-                <h3 className="text-xl font-display font-semibold text-primary-foreground mb-2">Manufacturing</h3>
-                <p className="text-sm text-primary-foreground/80">Chemical plants, food production, defense industrial base</p>
-              </div>
-              <div className="text-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg">
                 <h3 className="text-xl font-display font-semibold text-primary-foreground mb-2">Financial Services</h3>
-                <p className="text-sm text-primary-foreground/80">Banking systems, payment networks, financial institutions</p>
+                <p className="text-sm text-primary-foreground/80">Banks, investment firms, payment processors, and fintech companies</p>
+              </div>
+              <div className="text-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg">
+                <h3 className="text-xl font-display font-semibold text-primary-foreground mb-2">Healthcare & Life Sciences</h3>
+                <p className="text-sm text-primary-foreground/80">Electronic health records, research data, and patient privacy</p>
+              </div>
+              <div className="text-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg">
+                <h3 className="text-xl font-display font-semibold text-primary-foreground mb-2">Legal & Professional Services</h3>
+                <p className="text-sm text-primary-foreground/80">Attorney-client privilege, case files, and confidential documents</p>
+              </div>
+              <div className="text-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg">
+                <h3 className="text-xl font-display font-semibold text-primary-foreground mb-2">Technology & SaaS</h3>
+                <p className="text-sm text-primary-foreground/80">Source code, intellectual property, and customer data protection</p>
+              </div>
+              <div className="text-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg">
+                <h3 className="text-xl font-display font-semibold text-primary-foreground mb-2">Government Agencies</h3>
+                <p className="text-sm text-primary-foreground/80">Classified information, CUI, and sensitive government records</p>
+              </div>
+              <div className="text-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg">
+                <h3 className="text-xl font-display font-semibold text-primary-foreground mb-2">Research & Education</h3>
+                <p className="text-sm text-primary-foreground/80">Research data, student records, and academic intellectual property</p>
               </div>
             </div>
           </div>
@@ -192,7 +192,7 @@ const CriticalInfrastructure = () => {
               Success Stories
             </h2>
             <p className="text-lg text-primary-foreground/90 mb-12 text-center max-w-3xl mx-auto">
-              Real-world examples of how we have helped critical infrastructure organizations strengthen their security posture and operational resilience.
+              Real-world examples of how we have helped organizations protect their critical information assets and achieve compliance.
             </p>
 
             <div className="space-y-8">
@@ -200,37 +200,37 @@ const CriticalInfrastructure = () => {
               <div className="bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg p-8 hover:border-secondary transition-all hover:scale-[1.01]">
                 <div className="flex items-start gap-4 mb-4">
                   <div className="p-3 bg-accent/20 rounded-lg">
-                    <Zap className="w-8 h-8 text-accent" />
+                    <Database className="w-8 h-8 text-accent" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-display font-bold text-primary-foreground mb-2">
-                      Regional Energy Utility
+                      National Law Firm
                     </h3>
-                    <p className="text-sm text-accent font-semibold">Energy Distribution | NERC CIP Compliance</p>
+                    <p className="text-sm text-accent font-semibold">Legal Services | Data Loss Prevention</p>
                   </div>
                 </div>
                 <div className="mb-6">
                   <h4 className="text-lg font-semibold text-primary-foreground mb-3">Challenge</h4>
                   <p className="text-primary-foreground/90 mb-4">
-                    A regional power distribution company serving over 500,000 customers faced increasing cybersecurity threats targeting their SCADA systems. They needed to achieve NERC CIP compliance while modernizing their operational technology infrastructure without disrupting critical power delivery operations.
+                    A 200-attorney law firm handling high-profile cases needed to protect attorney-client privileged communications and prevent inadvertent disclosure of confidential case files. They faced regulatory requirements under ABA Model Rules and state bar ethics requirements.
                   </p>
                   <h4 className="text-lg font-semibold text-primary-foreground mb-3">Solution</h4>
                   <p className="text-primary-foreground/90 mb-4">
-                    We implemented a comprehensive security program including network segmentation, continuous monitoring, and Zero Trust architecture for their OT environment. Our team deployed advanced threat detection systems and established a 24/7 SOC with specialized expertise in industrial control systems.
+                    We implemented a comprehensive DLP solution with document classification, email filtering, and endpoint controls. Our solution included encrypted file sharing, privileged access management for case files, and attorney training on information security best practices.
                   </p>
                   <h4 className="text-lg font-semibold text-primary-foreground mb-3">Results</h4>
                   <div className="grid md:grid-cols-3 gap-4">
                     <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
                       <div className="text-3xl font-bold text-accent mb-1">100%</div>
-                      <p className="text-sm text-primary-foreground/80">NERC CIP compliance achieved in 8 months</p>
+                      <p className="text-sm text-primary-foreground/80">Prevention of inadvertent disclosures</p>
                     </div>
                     <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
-                      <div className="text-3xl font-bold text-accent mb-1">Zero</div>
-                      <p className="text-sm text-primary-foreground/80">Security incidents since implementation</p>
+                      <div className="text-3xl font-bold text-accent mb-1">92%</div>
+                      <p className="text-sm text-primary-foreground/80">Reduction in information security incidents</p>
                     </div>
                     <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
-                      <div className="text-3xl font-bold text-accent mb-1">99.98%</div>
-                      <p className="text-sm text-primary-foreground/80">System uptime maintained</p>
+                      <div className="text-3xl font-bold text-accent mb-1">Full</div>
+                      <p className="text-sm text-primary-foreground/80">Compliance with bar ethics requirements</p>
                     </div>
                   </div>
                 </div>
@@ -240,37 +240,37 @@ const CriticalInfrastructure = () => {
               <div className="bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg p-8 hover:border-secondary transition-all hover:scale-[1.01]">
                 <div className="flex items-start gap-4 mb-4">
                   <div className="p-3 bg-accent/20 rounded-lg">
-                    <Radio className="w-8 h-8 text-accent" />
+                    <Shield className="w-8 h-8 text-accent" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-display font-bold text-primary-foreground mb-2">
-                      Municipal Water Authority
+                      Biotech Research Company
                     </h3>
-                    <p className="text-sm text-accent font-semibold">Water Treatment | Emergency Response</p>
+                    <p className="text-sm text-accent font-semibold">Life Sciences | Intellectual Property Protection</p>
                   </div>
                 </div>
                 <div className="mb-6">
                   <h4 className="text-lg font-semibold text-primary-foreground mb-3">Challenge</h4>
                   <p className="text-primary-foreground/90 mb-4">
-                    A water treatment facility serving a metropolitan area of 1.2 million residents experienced a sophisticated ransomware attack that threatened to disrupt water distribution systems. They required immediate incident response and long-term security improvements to prevent future attacks.
+                    A biotechnology company with groundbreaking research data faced threats from corporate espionage and needed to protect valuable intellectual property worth millions in R&D investment. They required robust information security while enabling collaboration among research teams.
                   </p>
                   <h4 className="text-lg font-semibold text-primary-foreground mb-3">Solution</h4>
                   <p className="text-primary-foreground/90 mb-4">
-                    Our incident response team contained the threat within 6 hours, preventing any disruption to water services. We conducted forensic analysis, implemented enhanced endpoint protection, established network segmentation between IT and OT systems, and deployed continuous monitoring with automated threat detection.
+                    We designed a comprehensive information security program including data classification, encrypted research repositories, role-based access controls, and continuous monitoring. We implemented secure collaboration platforms and established insider threat detection capabilities.
                   </p>
                   <h4 className="text-lg font-semibold text-primary-foreground mb-3">Results</h4>
                   <div className="grid md:grid-cols-3 gap-4">
                     <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
-                      <div className="text-3xl font-bold text-accent mb-1">6hrs</div>
-                      <p className="text-sm text-primary-foreground/80">Time to threat containment and eradication</p>
+                      <div className="text-3xl font-bold text-accent mb-1">Zero</div>
+                      <p className="text-sm text-primary-foreground/80">IP theft incidents post-implementation</p>
                     </div>
                     <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
-                      <div className="text-3xl font-bold text-accent mb-1">$0</div>
-                      <p className="text-sm text-primary-foreground/80">Ransom paid, no operational downtime</p>
+                      <div className="text-3xl font-bold text-accent mb-1">256-bit</div>
+                      <p className="text-sm text-primary-foreground/80">Encryption for all research data at rest</p>
                     </div>
                     <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
-                      <div className="text-3xl font-bold text-accent mb-1">85%</div>
-                      <p className="text-sm text-primary-foreground/80">Reduction in security incidents post-implementation</p>
+                      <div className="text-3xl font-bold text-accent mb-1">100%</div>
+                      <p className="text-sm text-primary-foreground/80">Audit trail coverage for data access</p>
                     </div>
                   </div>
                 </div>
@@ -280,37 +280,37 @@ const CriticalInfrastructure = () => {
               <div className="bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg p-8 hover:border-secondary transition-all hover:scale-[1.01]">
                 <div className="flex items-start gap-4 mb-4">
                   <div className="p-3 bg-accent/20 rounded-lg">
-                    <Network className="w-8 h-8 text-accent" />
+                    <FileCheck className="w-8 h-8 text-accent" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-display font-bold text-primary-foreground mb-2">
-                      Regional Transportation Authority
+                      Financial Services Firm
                     </h3>
-                    <p className="text-sm text-accent font-semibold">Public Transit | TSA Security Directives</p>
+                    <p className="text-sm text-accent font-semibold">Finance | SOC 2 Type II Compliance</p>
                   </div>
                 </div>
                 <div className="mb-6">
                   <h4 className="text-lg font-semibold text-primary-foreground mb-3">Challenge</h4>
                   <p className="text-primary-foreground/90 mb-4">
-                    A major metropolitan transit system needed to comply with new TSA cybersecurity directives while modernizing legacy systems controlling train operations, fare collection, and passenger information. The challenge was balancing security requirements with maintaining 24/7 service to millions of daily riders.
+                    A rapidly growing fintech company processing billions in transactions needed SOC 2 Type II certification to win enterprise customers. They had to demonstrate robust information security controls while maintaining rapid development cycles and system availability.
                   </p>
                   <h4 className="text-lg font-semibold text-primary-foreground mb-3">Solution</h4>
                   <p className="text-primary-foreground/90 mb-4">
-                    We designed and implemented a phased modernization plan with redundant systems to ensure zero service disruption. Our solution included network segmentation, multi-factor authentication, continuous vulnerability scanning, and a cybersecurity training program for all staff. We established a dedicated SOC monitoring transit-specific threats.
+                    We established a comprehensive information security management system aligned with SOC 2 trust service criteria. Our team implemented access controls, change management, incident response, monitoring, and risk assessment processes. We provided ongoing support through the audit process.
                   </p>
                   <h4 className="text-lg font-semibold text-primary-foreground mb-3">Results</h4>
                   <div className="grid md:grid-cols-3 gap-4">
                     <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
-                      <div className="text-3xl font-bold text-accent mb-1">Full</div>
-                      <p className="text-sm text-primary-foreground/80">TSA compliance achieved ahead of deadline</p>
+                      <div className="text-3xl font-bold text-accent mb-1">Clean</div>
+                      <p className="text-sm text-primary-foreground/80">SOC 2 Type II report with zero findings</p>
                     </div>
                     <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
-                      <div className="text-3xl font-bold text-accent mb-1">Zero</div>
-                      <p className="text-sm text-primary-foreground/80">Service disruptions during implementation</p>
+                      <div className="text-3xl font-bold text-accent mb-1">8 Months</div>
+                      <p className="text-sm text-primary-foreground/80">Time to achieve certification</p>
                     </div>
                     <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
-                      <div className="text-3xl font-bold text-accent mb-1">92%</div>
-                      <p className="text-sm text-primary-foreground/80">Staff cybersecurity awareness improvement</p>
+                      <div className="text-3xl font-bold text-accent mb-1">3x</div>
+                      <p className="text-sm text-primary-foreground/80">Increase in enterprise customer wins</p>
                     </div>
                   </div>
                 </div>
@@ -337,26 +337,26 @@ const CriticalInfrastructure = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-display font-bold text-primary-foreground mb-6">
-              Why Critical Infrastructure Security Matters
+              Why Critical Information Protection Matters
             </h2>
             <p className="text-lg text-primary-foreground/90 mb-8">
-              Critical infrastructure sectors face sophisticated nation-state actors, ransomware groups, and insider threats. A security breach can impact public safety, economic stability, and national security. Our specialized expertise ensures your organization maintains operational resilience while meeting stringent regulatory requirements.
+              Data breaches cost organizations an average of $4.45 million per incident. Beyond financial losses, breaches damage reputation, customer trust, and competitive advantage. Our specialized expertise ensures your critical information remains secure, compliant, and protected throughout its lifecycle.
             </p>
             <div className="grid md:grid-cols-3 gap-6 mt-12">
               <div className="text-center">
-                <div className="text-4xl font-bold text-accent mb-2">99.99%</div>
-                <p className="font-semibold text-primary-foreground">Target Uptime</p>
-                <p className="text-sm text-primary-foreground/80 mt-1">Mission-critical availability</p>
+                <div className="text-4xl font-bold text-accent mb-2">$4.45M</div>
+                <p className="font-semibold text-primary-foreground">Average Breach Cost</p>
+                <p className="text-sm text-primary-foreground/80 mt-1">Industry average in 2023</p>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold text-accent mb-2">24/7</div>
-                <p className="font-semibold text-primary-foreground">Monitoring & Support</p>
-                <p className="text-sm text-primary-foreground/80 mt-1">Round-the-clock security operations</p>
+                <div className="text-4xl font-bold text-accent mb-2">277 Days</div>
+                <p className="font-semibold text-primary-foreground">Average Detection Time</p>
+                <p className="text-sm text-primary-foreground/80 mt-1">Time to identify and contain breaches</p>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold text-accent mb-2">&lt;15min</div>
-                <p className="font-semibold text-primary-foreground">Incident Response</p>
-                <p className="text-sm text-primary-foreground/80 mt-1">Rapid threat containment</p>
+                <div className="text-4xl font-bold text-accent mb-2">83%</div>
+                <p className="font-semibold text-primary-foreground">Organizations Breached</p>
+                <p className="text-sm text-primary-foreground/80 mt-1">Have experienced multiple breaches</p>
               </div>
             </div>
           </div>
@@ -366,4 +366,4 @@ const CriticalInfrastructure = () => {
   );
 };
 
-export default CriticalInfrastructure;
+export default CriticalInformation;
