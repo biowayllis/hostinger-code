@@ -49,7 +49,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2 text-primary-foreground/70">
                 <MapPin className="w-4 h-4 text-accent" />
-                <span>Texas, USA</span>
+                <span>Navasota, Texas, USA</span>
               </li>
             </ul>
           </div>
