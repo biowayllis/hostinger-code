@@ -172,6 +172,154 @@ const CriticalInfrastructure = () => {
         </div>
       </section>
 
+      {/* Case Studies */}
+      <section className="relative py-20 bg-gradient-cyber overflow-hidden">
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0" style={{
+            backgroundImage: 'linear-gradient(hsl(211 100% 50% / 0.1) 1px, transparent 1px), linear-gradient(90deg, hsl(211 100% 50% / 0.1) 1px, transparent 1px)',
+            backgroundSize: '50px 50px'
+          }} />
+        </div>
+        
+        {/* Glow effects */}
+        <div className="absolute top-20 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-primary-foreground mb-4 text-center">
+              Success Stories
+            </h2>
+            <p className="text-lg text-primary-foreground/90 mb-12 text-center max-w-3xl mx-auto">
+              Real-world examples of how we have helped critical infrastructure organizations strengthen their security posture and operational resilience.
+            </p>
+
+            <div className="space-y-8">
+              {/* Case Study 1 */}
+              <div className="bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg p-8 hover:border-secondary transition-all hover:scale-[1.01]">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="p-3 bg-accent/20 rounded-lg">
+                    <Zap className="w-8 h-8 text-accent" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-display font-bold text-primary-foreground mb-2">
+                      Regional Energy Utility
+                    </h3>
+                    <p className="text-sm text-accent font-semibold">Energy Distribution | NERC CIP Compliance</p>
+                  </div>
+                </div>
+                <div className="mb-6">
+                  <h4 className="text-lg font-semibold text-primary-foreground mb-3">Challenge</h4>
+                  <p className="text-primary-foreground/90 mb-4">
+                    A regional power distribution company serving over 500,000 customers faced increasing cybersecurity threats targeting their SCADA systems. They needed to achieve NERC CIP compliance while modernizing their operational technology infrastructure without disrupting critical power delivery operations.
+                  </p>
+                  <h4 className="text-lg font-semibold text-primary-foreground mb-3">Solution</h4>
+                  <p className="text-primary-foreground/90 mb-4">
+                    We implemented a comprehensive security program including network segmentation, continuous monitoring, and Zero Trust architecture for their OT environment. Our team deployed advanced threat detection systems and established a 24/7 SOC with specialized expertise in industrial control systems.
+                  </p>
+                  <h4 className="text-lg font-semibold text-primary-foreground mb-3">Results</h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
+                      <div className="text-3xl font-bold text-accent mb-1">100%</div>
+                      <p className="text-sm text-primary-foreground/80">NERC CIP compliance achieved in 8 months</p>
+                    </div>
+                    <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
+                      <div className="text-3xl font-bold text-accent mb-1">Zero</div>
+                      <p className="text-sm text-primary-foreground/80">Security incidents since implementation</p>
+                    </div>
+                    <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
+                      <div className="text-3xl font-bold text-accent mb-1">99.98%</div>
+                      <p className="text-sm text-primary-foreground/80">System uptime maintained</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Case Study 2 */}
+              <div className="bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg p-8 hover:border-secondary transition-all hover:scale-[1.01]">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="p-3 bg-accent/20 rounded-lg">
+                    <Radio className="w-8 h-8 text-accent" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-display font-bold text-primary-foreground mb-2">
+                      Municipal Water Authority
+                    </h3>
+                    <p className="text-sm text-accent font-semibold">Water Treatment | Emergency Response</p>
+                  </div>
+                </div>
+                <div className="mb-6">
+                  <h4 className="text-lg font-semibold text-primary-foreground mb-3">Challenge</h4>
+                  <p className="text-primary-foreground/90 mb-4">
+                    A water treatment facility serving a metropolitan area of 1.2 million residents experienced a sophisticated ransomware attack that threatened to disrupt water distribution systems. They required immediate incident response and long-term security improvements to prevent future attacks.
+                  </p>
+                  <h4 className="text-lg font-semibold text-primary-foreground mb-3">Solution</h4>
+                  <p className="text-primary-foreground/90 mb-4">
+                    Our incident response team contained the threat within 6 hours, preventing any disruption to water services. We conducted forensic analysis, implemented enhanced endpoint protection, established network segmentation between IT and OT systems, and deployed continuous monitoring with automated threat detection.
+                  </p>
+                  <h4 className="text-lg font-semibold text-primary-foreground mb-3">Results</h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
+                      <div className="text-3xl font-bold text-accent mb-1">6hrs</div>
+                      <p className="text-sm text-primary-foreground/80">Time to threat containment and eradication</p>
+                    </div>
+                    <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
+                      <div className="text-3xl font-bold text-accent mb-1">$0</div>
+                      <p className="text-sm text-primary-foreground/80">Ransom paid, no operational downtime</p>
+                    </div>
+                    <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
+                      <div className="text-3xl font-bold text-accent mb-1">85%</div>
+                      <p className="text-sm text-primary-foreground/80">Reduction in security incidents post-implementation</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Case Study 3 */}
+              <div className="bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg p-8 hover:border-secondary transition-all hover:scale-[1.01]">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="p-3 bg-accent/20 rounded-lg">
+                    <Network className="w-8 h-8 text-accent" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-display font-bold text-primary-foreground mb-2">
+                      Regional Transportation Authority
+                    </h3>
+                    <p className="text-sm text-accent font-semibold">Public Transit | TSA Security Directives</p>
+                  </div>
+                </div>
+                <div className="mb-6">
+                  <h4 className="text-lg font-semibold text-primary-foreground mb-3">Challenge</h4>
+                  <p className="text-primary-foreground/90 mb-4">
+                    A major metropolitan transit system needed to comply with new TSA cybersecurity directives while modernizing legacy systems controlling train operations, fare collection, and passenger information. The challenge was balancing security requirements with maintaining 24/7 service to millions of daily riders.
+                  </p>
+                  <h4 className="text-lg font-semibold text-primary-foreground mb-3">Solution</h4>
+                  <p className="text-primary-foreground/90 mb-4">
+                    We designed and implemented a phased modernization plan with redundant systems to ensure zero service disruption. Our solution included network segmentation, multi-factor authentication, continuous vulnerability scanning, and a cybersecurity training program for all staff. We established a dedicated SOC monitoring transit-specific threats.
+                  </p>
+                  <h4 className="text-lg font-semibold text-primary-foreground mb-3">Results</h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
+                      <div className="text-3xl font-bold text-accent mb-1">Full</div>
+                      <p className="text-sm text-primary-foreground/80">TSA compliance achieved ahead of deadline</p>
+                    </div>
+                    <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
+                      <div className="text-3xl font-bold text-accent mb-1">Zero</div>
+                      <p className="text-sm text-primary-foreground/80">Service disruptions during implementation</p>
+                    </div>
+                    <div className="bg-primary/20 p-4 rounded-lg border border-accent/20">
+                      <div className="text-3xl font-bold text-accent mb-1">92%</div>
+                      <p className="text-sm text-primary-foreground/80">Staff cybersecurity awareness improvement</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Why It Matters */}
       <section className="relative py-20 bg-gradient-cyber overflow-hidden">
         {/* Subtle grid pattern */}
