@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Calculator, TrendingUp, AlertTriangle, DollarSign, Shield, CheckCircle } from "lucide-react";
@@ -126,6 +128,29 @@ const BreachCostCalculator = () => {
 
   const costTrendData = generateCostTrends();
   const fiveYearSavings = costTrendData.reduce((sum, item) => sum + item.savings, 0);
+
+  // Determine organization size based on records
+  const getOrganizationSize = () => {
+    if (records < 1000) return "Small Business (< 1,000 records)";
+    if (records < 10000) return "Medium Business (1,000 - 10,000 records)";
+    if (records < 100000) return "Large Enterprise (10,000 - 100,000 records)";
+    return "Very Large Enterprise (> 100,000 records)";
+  };
+
+  // Format industry for display
+  const getIndustryDisplay = () => {
+    const industryMap: Record<string, string> = {
+      healthcare: "Healthcare",
+      financial: "Financial Services",
+      pharmaceutical: "Pharmaceutical",
+      technology: "Technology",
+      retail: "Retail",
+      manufacturing: "Manufacturing",
+      education: "Education",
+      government: "Government",
+    };
+    return industryMap[industry] || "Other";
+  };
 
   // Custom tooltip for the chart
   const CustomTooltip = ({ active, payload, label }: any) => {
@@ -664,8 +689,33 @@ const BreachCostCalculator = () => {
       </div>
 
       <div className="mt-8 p-6 bg-accent/10 border border-accent/20 rounded-lg">
-        <p className="text-sm text-primary-foreground/80 text-center">
-          <span className="font-semibold text-primary-foreground">Note:</span> This calculator provides estimates based on industry research and average costs. Actual breach costs vary significantly based on specific circumstances, response effectiveness, and regulatory environment. Contact us for a personalized risk assessment.
+        <p className="text-sm text-primary-foreground/80 text-center mb-4">
+          <span className="font-semibold text-primary-foreground">Note:</span> This calculator provides estimates based on industry research and average costs. Actual breach costs vary significantly based on specific circumstances, response effectiveness, and regulatory environment.
+        </p>
+        <div className="flex justify-center">
+          <Link 
+            to="/consultation"
+            state={{
+              fromCalculator: true,
+              calculatorData: {
+                estimatedCost: totalCost,
+                secureCost: secureTotalCost,
+                savings: costSavings,
+                savingsPercentage: savingsPercentage,
+                industry: getIndustryDisplay(),
+                organizationSize: getOrganizationSize(),
+                records: records,
+                detectionTime: detectionTime,
+              }
+            }}
+          >
+            <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-glow-accent">
+              Get Free Security Assessment
+            </Button>
+          </Link>
+        </div>
+        <p className="text-xs text-primary-foreground/60 text-center mt-3">
+          We'll provide a personalized risk assessment and security roadmap based on your organization's profile
         </p>
       </div>
     </div>

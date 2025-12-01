@@ -1,15 +1,20 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import Hero from "@/components/Hero";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, Calculator, TrendingDown } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const Consultation = () => {
   const { toast } = useToast();
+  const location = useLocation();
+  const calculatorData = location.state?.calculatorData;
+  const fromCalculator = location.state?.fromCalculator;
+
   const [formData, setFormData] = useState({
     name: "",
     organization: "",
@@ -18,6 +23,40 @@ const Consultation = () => {
     needs: "",
     message: "",
   });
+
+  useEffect(() => {
+    if (fromCalculator && calculatorData) {
+      // Pre-fill the message with calculator insights
+      const prefilledMessage = `I'm interested in a security assessment based on my data breach cost calculation.
+
+Organization Details:
+- Industry: ${calculatorData.industry}
+- Organization Size: ${calculatorData.organizationSize}
+- Records at Risk: ${calculatorData.records.toLocaleString()}
+
+Estimated Breach Impact:
+- Without Security: $${calculatorData.estimatedCost.toLocaleString()}
+- With Security: $${calculatorData.secureCost.toLocaleString()}
+- Potential Savings: $${calculatorData.savings.toLocaleString()} (${calculatorData.savingsPercentage}% reduction)
+
+I would like to discuss how to implement comprehensive security measures to reduce our risk exposure.`;
+
+      setFormData(prev => ({
+        ...prev,
+        needs: "cybersecurity",
+        message: prefilledMessage,
+      }));
+    }
+  }, [fromCalculator, calculatorData]);
+
+  const formatCurrency = (value: number) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(value);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,6 +89,63 @@ const Consultation = () => {
         <div className="absolute bottom-20 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
 
         <div className="container mx-auto px-4 relative z-10">
+          {/* Calculator Results Summary */}
+          {fromCalculator && calculatorData && (
+            <div className="max-w-4xl mx-auto mb-8 animate-fade-in">
+              <Card className="border-accent/40 bg-primary/40 backdrop-blur-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="p-3 bg-accent/20 rounded-lg">
+                      <Calculator className="w-6 h-6 text-accent" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-display font-bold text-primary-foreground">
+                        Your Breach Cost Analysis
+                      </h3>
+                      <p className="text-sm text-primary-foreground/80">
+                        Based on your organization's profile
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-primary/20 rounded-lg border border-secondary/20">
+                      <p className="text-sm text-primary-foreground/70 mb-1">Industry</p>
+                      <p className="text-lg font-semibold text-primary-foreground">{calculatorData.industry}</p>
+                    </div>
+                    <div className="p-4 bg-primary/20 rounded-lg border border-secondary/20">
+                      <p className="text-sm text-primary-foreground/70 mb-1">Records at Risk</p>
+                      <p className="text-lg font-semibold text-primary-foreground">{calculatorData.records.toLocaleString()}</p>
+                    </div>
+                    <div className="p-4 bg-primary/20 rounded-lg border border-secondary/20">
+                      <p className="text-sm text-primary-foreground/70 mb-1">Detection Time</p>
+                      <p className="text-lg font-semibold text-primary-foreground">{calculatorData.detectionTime} days</p>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 grid md:grid-cols-2 gap-4">
+                    <div className="p-4 bg-destructive/10 rounded-lg border border-destructive/20">
+                      <p className="text-sm text-primary-foreground/70 mb-1">Estimated Cost Without Security</p>
+                      <p className="text-2xl font-bold text-destructive">{formatCurrency(calculatorData.estimatedCost)}</p>
+                    </div>
+                    <div className="p-4 bg-accent/10 rounded-lg border border-accent/20">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-sm text-primary-foreground/70 mb-1">Potential Savings</p>
+                          <p className="text-2xl font-bold text-accent">{formatCurrency(calculatorData.savings)}</p>
+                        </div>
+                        <div className="flex items-center gap-2 text-secondary">
+                          <TrendingDown className="w-6 h-6" />
+                          <span className="text-xl font-bold">{calculatorData.savingsPercentage}%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
           <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
             {/* What to Expect */}
             <div>
