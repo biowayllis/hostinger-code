@@ -18,6 +18,7 @@ import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollProgress from "./components/ScrollProgress";
+import FloatingActionButton from "./components/FloatingActionButton";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ const App = () => (
       <BrowserRouter>
         <div className="min-h-screen flex flex-col">
           <ScrollProgress />
+          <FloatingActionButton />
           <Navbar />
           <main className="flex-grow pt-16">
             <Routes>
