@@ -10,7 +10,7 @@ interface IndustryCardProps {
 
 const IndustryCard = ({ icon: Icon, title, description, challenges }: IndustryCardProps) => {
   return (
-    <Card className="group border-secondary/30 hover:border-secondary transition-all duration-300 bg-primary/40 backdrop-blur-sm hover:shadow-glow-primary">
+    <Card className="group border-secondary/30 hover:border-secondary transition-all duration-300 bg-primary/40 backdrop-blur-sm hover:shadow-glow-primary hover:scale-[1.02]">
       <CardContent className="p-6">
         <div className="mb-4 inline-block p-3 bg-accent/20 rounded-lg group-hover:bg-accent/30 transition-colors">
           <Icon className="w-8 h-8 text-accent" />
