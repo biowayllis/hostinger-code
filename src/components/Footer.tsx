@@ -1,10 +1,8 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 import Logo from "@/components/Logo";
-
 const Footer = () => {
-  return (
-    <footer className="bg-primary text-primary-foreground border-t border-secondary/20">
+  return <footer className="bg-primary text-primary-foreground border-t border-secondary/20">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
@@ -47,7 +45,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2 text-primary-foreground/70">
                 <Phone className="w-4 h-4 text-accent" />
-                <span>(555) 123-4567</span>
+                <span>(430) 600-2010</span>
               </li>
               <li className="flex items-center gap-2 text-primary-foreground/70">
                 <MapPin className="w-4 h-4 text-accent" />
@@ -61,8 +59,6 @@ const Footer = () => {
           <p>&copy; {new Date().getFullYear()} Wayllis Systems LLC. All rights reserved.</p>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };
-
 export default Footer;
