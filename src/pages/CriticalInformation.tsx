@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import ServiceCard from "@/components/ServiceCard";
+import BreachCostCalculator from "@/components/BreachCostCalculator";
 import { Database, Shield, Lock, FileCheck, Cloud, Eye } from "lucide-react";
 
 const CriticalInformation = () => {
@@ -168,6 +169,27 @@ const CriticalInformation = () => {
                 <p className="text-sm text-primary-foreground/80">Research data, student records, and academic intellectual property</p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Breach Cost Calculator */}
+      <section className="relative py-20 bg-gradient-cyber overflow-hidden">
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0" style={{
+            backgroundImage: 'linear-gradient(hsl(211 100% 50% / 0.1) 1px, transparent 1px), linear-gradient(90deg, hsl(211 100% 50% / 0.1) 1px, transparent 1px)',
+            backgroundSize: '50px 50px'
+          }} />
+        </div>
+        
+        {/* Glow effects */}
+        <div className="absolute top-20 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl"></div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-6xl mx-auto">
+            <BreachCostCalculator />
           </div>
         </div>
       </section>
