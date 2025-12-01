@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Calculator, TrendingUp, AlertTriangle, DollarSign, Shield, CheckCircle } from "lucide-react";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
 const BreachCostCalculator = () => {
   const [records, setRecords] = useState(10000);
@@ -87,6 +88,66 @@ const BreachCostCalculator = () => {
 
   const formatNumber = (value: number) => {
     return new Intl.NumberFormat('en-US').format(value);
+  };
+
+  // Generate cost trend data over 5 years
+  const generateCostTrends = () => {
+    const years = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'];
+    const data = [];
+
+    for (let i = 0; i < 5; i++) {
+      // Without security: costs increase 15% annually due to growing threats
+      const withoutSecurityCost = Math.round(totalCost * Math.pow(1.15, i));
+      
+      // With security: initial investment + lower breach probability
+      // Year 1: higher due to implementation costs
+      // Years 2-5: significantly lower due to prevention
+      let withSecurityCost;
+      if (i === 0) {
+        // Year 1: Implementation cost + reduced breach cost
+        withSecurityCost = Math.round(secureTotalCost * 1.3);
+      } else {
+        // Subsequent years: further reduction as security matures
+        withSecurityCost = Math.round(secureTotalCost * Math.pow(0.9, i - 1));
+      }
+
+      const savings = withoutSecurityCost - withSecurityCost;
+
+      data.push({
+        year: years[i],
+        withoutSecurity: withoutSecurityCost,
+        withSecurity: withSecurityCost,
+        savings: savings,
+      });
+    }
+
+    return data;
+  };
+
+  const costTrendData = generateCostTrends();
+  const fiveYearSavings = costTrendData.reduce((sum, item) => sum + item.savings, 0);
+
+  // Custom tooltip for the chart
+  const CustomTooltip = ({ active, payload, label }: any) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-primary/95 backdrop-blur-sm border border-secondary/30 p-4 rounded-lg shadow-lg">
+          <p className="text-primary-foreground font-semibold mb-2">{label}</p>
+          <div className="space-y-1">
+            <p className="text-destructive text-sm">
+              Without Security: {formatCurrency(payload[0].value)}
+            </p>
+            <p className="text-accent text-sm">
+              With Security: {formatCurrency(payload[1].value)}
+            </p>
+            <p className="text-secondary text-sm font-semibold border-t border-border/30 pt-1 mt-1">
+              Savings: {formatCurrency(payload[0].value - payload[1].value)}
+            </p>
+          </div>
+        </div>
+      );
+    }
+    return null;
   };
 
   return (
@@ -284,6 +345,93 @@ const BreachCostCalculator = () => {
             </CardContent>
           </Card>
         </div>
+      </div>
+
+      {/* Cost Trend Chart */}
+      <div className="mt-12">
+        <Card className="border-secondary/30 bg-primary/40 backdrop-blur-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center gap-2 mb-6">
+              <TrendingUp className="w-6 h-6 text-accent" />
+              <h3 className="text-xl font-display font-bold text-primary-foreground">
+                5-Year Cost Projection
+              </h3>
+            </div>
+            <p className="text-primary-foreground/80 mb-6">
+              See how security investments pay off over time. Without proper security, breach costs compound annually as threats evolve. With comprehensive security, costs decrease as your security posture matures.
+            </p>
+            
+            <div className="h-80 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart
+                  data={costTrendData}
+                  margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
+                  <XAxis 
+                    dataKey="year" 
+                    stroke="hsl(var(--primary-foreground))"
+                    tick={{ fill: 'hsl(var(--primary-foreground))' }}
+                  />
+                  <YAxis 
+                    stroke="hsl(var(--primary-foreground))"
+                    tick={{ fill: 'hsl(var(--primary-foreground))' }}
+                    tickFormatter={(value) => `$${(value / 1000).toFixed(0)}K`}
+                  />
+                  <Tooltip content={<CustomTooltip />} />
+                  <Legend 
+                    wrapperStyle={{ 
+                      paddingTop: '20px',
+                      color: 'hsl(var(--primary-foreground))'
+                    }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="withoutSecurity"
+                    stroke="hsl(0 84.2% 60.2%)"
+                    strokeWidth={3}
+                    name="Without Security"
+                    dot={{ fill: 'hsl(0 84.2% 60.2%)', strokeWidth: 2, r: 5 }}
+                    activeDot={{ r: 8 }}
+                    animationDuration={2000}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="withSecurity"
+                    stroke="hsl(var(--accent))"
+                    strokeWidth={3}
+                    name="With Security"
+                    dot={{ fill: 'hsl(var(--accent))', strokeWidth: 2, r: 5 }}
+                    activeDot={{ r: 8 }}
+                    animationDuration={2000}
+                    animationBegin={300}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-4 mt-6">
+              <div className="text-center p-4 bg-secondary/10 rounded-lg border border-secondary/20">
+                <p className="text-sm text-primary-foreground/70 mb-1">5-Year Total Savings</p>
+                <p className="text-2xl font-bold text-accent">{formatCurrency(fiveYearSavings)}</p>
+              </div>
+              <div className="text-center p-4 bg-secondary/10 rounded-lg border border-secondary/20">
+                <p className="text-sm text-primary-foreground/70 mb-1">ROI Timeline</p>
+                <p className="text-2xl font-bold text-secondary">18-24 months</p>
+              </div>
+              <div className="text-center p-4 bg-secondary/10 rounded-lg border border-secondary/20">
+                <p className="text-sm text-primary-foreground/70 mb-1">Break-Even Point</p>
+                <p className="text-2xl font-bold text-primary-foreground">Year 2</p>
+              </div>
+            </div>
+
+            <div className="mt-6 p-4 bg-accent/10 rounded-lg border border-accent/20">
+              <p className="text-sm text-primary-foreground/80">
+                <span className="font-semibold text-primary-foreground">Key Insight:</span> While security investments have upfront costs, they dramatically reduce breach likelihood and impact. Over 5 years, organizations with comprehensive security programs save an average of {formatCurrency(fiveYearSavings)} compared to reactive approaches.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       {/* ROI Comparison - With vs Without Security */}
