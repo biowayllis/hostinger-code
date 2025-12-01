@@ -52,6 +52,7 @@ const Index = () => {
       <Hero
         title="Comprehensive Secure IT & Cybersecurity Solutions for a Safer Digital Future"
         subtitle="Wayllis Systems delivers enterprise-grade IT services, cybersecurity defense, cloud modernization, and managed support that empower organizations to operate securely, efficiently, and with confidence."
+        showBackground={true}
       >
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link to="/consultation">
