@@ -13,6 +13,7 @@ import Industries from "./pages/Industries";
 import Federal from "./pages/Federal";
 import Contact from "./pages/Contact";
 import Consultation from "./pages/Consultation";
+import CriticalInfrastructure from "./pages/CriticalInfrastructure";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -36,6 +37,7 @@ const App = () => (
               <Route path="/cloud-engineering" element={<CloudEngineering />} />
               <Route path="/compliance" element={<Compliance />} />
               <Route path="/industries" element={<Industries />} />
+              <Route path="/critical-infrastructure" element={<CriticalInfrastructure />} />
               <Route path="/federal" element={<Federal />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/consultation" element={<Consultation />} />

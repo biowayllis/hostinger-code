@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero";
 import IndustryCard from "@/components/IndustryCard";
-import { Building2, Briefcase, Hospital, GraduationCap, Landmark, Heart, Scale } from "lucide-react";
+import { Building2, Briefcase, Hospital, GraduationCap, Landmark, Heart, Scale, Zap } from "lucide-react";
 
 const Industries = () => {
   const industries = [
@@ -80,6 +80,20 @@ const Industries = () => {
         "Cloud collaboration tools",
         "Volunteer access management",
       ],
+    },
+    {
+      icon: Zap,
+      title: "Critical Infrastructure",
+      description: "High-availability IT and cybersecurity for energy, utilities, transportation, and essential services.",
+      challenges: [
+        "24/7 uptime and reliability requirements",
+        "ICS/SCADA system security",
+        "NERC CIP and sector-specific compliance",
+        "Threat intelligence and incident response",
+        "Network segmentation and Zero Trust",
+        "Disaster recovery and business continuity",
+      ],
+      link: "/critical-infrastructure",
     },
   ];
 
