@@ -59,6 +59,11 @@ const Footer = () => {
 
         <div className="border-t border-primary-foreground/10 mt-8 pt-8 text-center text-sm text-primary-foreground/70">
           <p>&copy; {new Date().getFullYear()} Wayllis Systems LLC. All rights reserved.</p>
+          <div className="flex items-center justify-center gap-4 mt-3">
+            <Link to="/privacy" className="hover:text-accent transition-colors">Privacy Policy</Link>
+            <span>•</span>
+            <Link to="/terms" className="hover:text-accent transition-colors">Terms of Service</Link>
+          </div>
         </div>
       </div>
     </footer>
