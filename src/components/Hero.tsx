@@ -2,6 +2,9 @@ import { ReactNode } from "react";
 import heroBackground from "@/assets/hero-background.jpg";
 import servicesBackground from "@/assets/services-background.jpg";
 import federalBackground from "@/assets/federal-background.jpg";
+import cybersecurityBackground from "@/assets/cybersecurity-background.jpg";
+import cloudBackground from "@/assets/cloud-background.jpg";
+import complianceBackground from "@/assets/compliance-background.jpg";
 
 interface HeroProps {
   title: string;
@@ -9,7 +12,7 @@ interface HeroProps {
   children?: ReactNode;
   variant?: "default" | "compact";
   showBackground?: boolean;
-  backgroundTheme?: "home" | "services" | "federal";
+  backgroundTheme?: "home" | "services" | "federal" | "cybersecurity" | "cloud" | "compliance";
 }
 
 const Hero = ({ title, subtitle, children, variant = "default", showBackground = false, backgroundTheme = "home" }: HeroProps) => {
@@ -22,6 +25,12 @@ const Hero = ({ title, subtitle, children, variant = "default", showBackground =
         return servicesBackground;
       case "federal":
         return federalBackground;
+      case "cybersecurity":
+        return cybersecurityBackground;
+      case "cloud":
+        return cloudBackground;
+      case "compliance":
+        return complianceBackground;
       default:
         return heroBackground;
     }
@@ -116,6 +125,75 @@ const Hero = ({ title, subtitle, children, variant = "default", showBackground =
             </div>
             <div className="animate-pulse" style={{ animationDelay: "1.2s" }}>
               [OK] FedRAMP Alignment: COMPLIANT
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Cybersecurity page overlay */}
+      {showBackground && backgroundTheme === "cybersecurity" && (
+        <div className="absolute left-0 top-1/4 w-1/3 opacity-30 pointer-events-none">
+          <div className="font-mono text-accent text-xs md:text-sm space-y-2 animate-fade-in">
+            <div className="animate-pulse" style={{ animationDelay: "0s" }}>
+              $ threat-monitor --mode active
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "0.3s" }}>
+              [ACTIVE] EDR/XDR: MONITORING 847 ENDPOINTS
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "0.6s" }}>
+              [BLOCKED] Malicious IPs: 23 | Threats: 0
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "0.9s" }}>
+              [OK] Zero Trust: ENFORCED | MFA: 100%
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "1.2s" }}>
+              [SCAN] Vulnerabilities: 0 CRITICAL
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Cloud Engineering page overlay */}
+      {showBackground && backgroundTheme === "cloud" && (
+        <div className="absolute left-0 top-1/4 w-1/3 opacity-30 pointer-events-none">
+          <div className="font-mono text-accent text-xs md:text-sm space-y-2 animate-fade-in">
+            <div className="animate-pulse" style={{ animationDelay: "0s" }}>
+              $ az cloud status --subscription prod
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "0.3s" }}>
+              [SYNCED] Azure AD: 847 users | O365: ACTIVE
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "0.6s" }}>
+              [OK] VM Instances: 23 RUNNING | Cost: -15%
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "0.9s" }}>
+              [BACKUP] RPO: 15min | RTO: 2hrs
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "1.2s" }}>
+              [OPTIMIZED] Storage: 2.4TB | Uptime: 99.99%
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Compliance page overlay */}
+      {showBackground && backgroundTheme === "compliance" && (
+        <div className="absolute left-0 top-1/4 w-1/3 opacity-30 pointer-events-none">
+          <div className="font-mono text-accent text-xs md:text-sm space-y-2 animate-fade-in">
+            <div className="animate-pulse" style={{ animationDelay: "0s" }}>
+              $ audit-framework --all
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "0.3s" }}>
+              [VERIFIED] ISO 27001: COMPLIANT
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "0.6s" }}>
+              [VERIFIED] HIPAA Controls: 45/45 PASSED
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "0.9s" }}>
+              [OK] Risk Assessment: CURRENT | Score: 8.7/10
+            </div>
+            <div className="animate-pulse" style={{ animationDelay: "1.2s" }}>
+              [DOCUMENTED] Policies: 127 | Updated: 2024
             </div>
           </div>
         </div>

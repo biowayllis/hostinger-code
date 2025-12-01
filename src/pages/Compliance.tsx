@@ -31,7 +31,8 @@ const Compliance = () => {
       <Hero
         title="Compliance & Risk Management"
         subtitle="Navigate complex regulatory requirements with confidence through expert compliance assessments, policy development, and ongoing governance."
-        variant="compact"
+        showBackground={true}
+        backgroundTheme="compliance"
       />
 
       <section className="py-20 bg-background">

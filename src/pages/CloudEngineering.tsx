@@ -58,7 +58,8 @@ const CloudEngineering = () => {
       <Hero
         title="Cloud Engineering & Migrations"
         subtitle="Modernize your IT infrastructure with secure, scalable cloud solutions that enable flexibility and growth."
-        variant="compact"
+        showBackground={true}
+        backgroundTheme="cloud"
       />
 
       <section className="py-20 bg-background">
