@@ -105,13 +105,28 @@ const Index = () => {
       </section>
 
       {/* Industries Section */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
+      <section className="relative py-20 bg-gradient-cyber overflow-hidden">
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div 
+            className="absolute inset-0"
+            style={{
+              backgroundImage: 'linear-gradient(hsl(211 100% 50% / 0.1) 1px, transparent 1px), linear-gradient(90deg, hsl(211 100% 50% / 0.1) 1px, transparent 1px)',
+              backgroundSize: '50px 50px',
+            }}
+          />
+        </div>
+        
+        {/* Glow effects */}
+        <div className="absolute top-20 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl"></div>
+
+        <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-primary-foreground mb-4">
               Industries We Serve
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-primary-foreground/90 max-w-2xl mx-auto">
               Trusted by organizations across multiple sectors for mission-critical IT and security solutions.
             </p>
           </div>
@@ -119,16 +134,16 @@ const Index = () => {
             {industries.map((industry, index) => (
               <div
                 key={index}
-                className="flex flex-col items-center justify-center p-6 bg-card border border-border rounded-lg hover:border-secondary transition-all hover:shadow-glow-primary group"
+                className="flex flex-col items-center justify-center p-6 bg-primary/40 backdrop-blur-sm border border-secondary/30 rounded-lg hover:border-secondary transition-all hover:shadow-glow-primary group"
               >
-                <industry.icon className="w-12 h-12 text-secondary mb-3 group-hover:scale-110 transition-transform" />
-                <p className="text-sm font-medium text-card-foreground text-center">{industry.name}</p>
+                <industry.icon className="w-12 h-12 text-accent mb-3 group-hover:scale-110 transition-transform" />
+                <p className="text-sm font-medium text-primary-foreground text-center">{industry.name}</p>
               </div>
             ))}
           </div>
           <div className="text-center mt-8">
             <Link to="/industries">
-              <Button variant="outline" className="border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground">
+              <Button variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
                 View All Industries
               </Button>
             </Link>
