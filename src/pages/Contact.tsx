@@ -7,41 +7,41 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-
 const Contact = () => {
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     category: "",
-    message: "",
+    message: ""
   });
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
       title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
+      description: "We'll get back to you within 24 hours."
     });
-    setFormData({ name: "", email: "", phone: "", category: "", message: "" });
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      category: "",
+      message: ""
+    });
   };
-
-  return (
-    <div>
-      <Hero
-        title="Contact Us"
-        subtitle="Get in touch with our team to discuss your IT and cybersecurity needs."
-        variant="compact"
-      />
+  return <div>
+      <Hero title="Contact Us" subtitle="Get in touch with our team to discuss your IT and cybersecurity needs." variant="compact" />
 
       <section className="relative py-20 bg-gradient-cyber overflow-hidden">
         {/* Subtle grid pattern */}
         <div className="absolute inset-0 opacity-5">
           <div className="absolute inset-0" style={{
-            backgroundImage: 'linear-gradient(hsl(211 100% 50% / 0.1) 1px, transparent 1px), linear-gradient(90deg, hsl(211 100% 50% / 0.1) 1px, transparent 1px)',
-            backgroundSize: '50px 50px'
-          }} />
+          backgroundImage: 'linear-gradient(hsl(211 100% 50% / 0.1) 1px, transparent 1px), linear-gradient(90deg, hsl(211 100% 50% / 0.1) 1px, transparent 1px)',
+          backgroundSize: '50px 50px'
+        }} />
         </div>
         
         {/* Glow effects */}
@@ -82,7 +82,7 @@ const Contact = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-primary-foreground mb-1">Phone</h3>
-                        <p className="text-primary-foreground/80">(555) 123-4567</p>
+                        <p className="text-primary-foreground/80">(430) 600-2010</p>
                       </div>
                     </div>
                   </CardContent>
@@ -96,7 +96,7 @@ const Contact = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-primary-foreground mb-1">Location</h3>
-                        <p className="text-primary-foreground/80">Texas, USA</p>
+                        <p className="text-primary-foreground/80">Houston, Texas, USA</p>
                       </div>
                     </div>
                   </CardContent>
@@ -110,7 +110,7 @@ const Contact = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-primary-foreground mb-1">Business Hours</h3>
-                        <p className="text-primary-foreground/80">Monday - Friday: 8:00 AM - 6:00 PM CST</p>
+                        <p className="text-primary-foreground/80">Monday - Friday: 8:00 AM - 4:00 PM CST</p>
                         <p className="text-primary-foreground/70 text-sm mt-1">Emergency support available 24/7</p>
                       </div>
                     </div>
@@ -130,44 +130,40 @@ const Contact = () => {
                     <label className="block text-sm font-medium text-primary-foreground mb-2">
                       Name *
                     </label>
-                    <Input
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Your name"
-                    />
+                    <Input required value={formData.name} onChange={e => setFormData({
+                    ...formData,
+                    name: e.target.value
+                  })} placeholder="Your name" />
                   </div>
 
                   <div>
                     <label className="block text-sm font-medium text-primary-foreground mb-2">
                       Email *
                     </label>
-                    <Input
-                      required
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="your@email.com"
-                    />
+                    <Input required type="email" value={formData.email} onChange={e => setFormData({
+                    ...formData,
+                    email: e.target.value
+                  })} placeholder="your@email.com" />
                   </div>
 
                   <div>
                     <label className="block text-sm font-medium text-primary-foreground mb-2">
                       Phone
                     </label>
-                    <Input
-                      type="tel"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="(555) 123-4567"
-                    />
+                    <Input type="tel" value={formData.phone} onChange={e => setFormData({
+                    ...formData,
+                    phone: e.target.value
+                  })} placeholder="(555) 123-4567" />
                   </div>
 
                   <div>
                     <label className="block text-sm font-medium text-primary-foreground mb-2">
                       Service Category
                     </label>
-                    <Select value={formData.category} onValueChange={(value) => setFormData({ ...formData, category: value })}>
+                    <Select value={formData.category} onValueChange={value => setFormData({
+                    ...formData,
+                    category: value
+                  })}>
                       <SelectTrigger>
                         <SelectValue placeholder="Select a category" />
                       </SelectTrigger>
@@ -186,13 +182,10 @@ const Contact = () => {
                     <label className="block text-sm font-medium text-primary-foreground mb-2">
                       Message *
                     </label>
-                    <Textarea
-                      required
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Tell us about your needs..."
-                      rows={5}
-                    />
+                    <Textarea required value={formData.message} onChange={e => setFormData({
+                    ...formData,
+                    message: e.target.value
+                  })} placeholder="Tell us about your needs..." rows={5} />
                   </div>
 
                   <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
@@ -204,8 +197,6 @@ const Contact = () => {
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>;
 };
-
 export default Contact;
