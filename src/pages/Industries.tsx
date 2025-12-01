@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero";
 import IndustryCard from "@/components/IndustryCard";
-import { Building2, Briefcase, Hospital, GraduationCap, Landmark, Heart, Scale, Zap } from "lucide-react";
+import { Building2, Briefcase, Hospital, GraduationCap, Landmark, Heart, Scale, Database } from "lucide-react";
 
 const Industries = () => {
   const industries = [
@@ -82,18 +82,18 @@ const Industries = () => {
       ],
     },
     {
-      icon: Zap,
-      title: "Critical Infrastructure",
-      description: "High-availability IT and cybersecurity for energy, utilities, transportation, and essential services.",
+      icon: Database,
+      title: "Critical Information Sector",
+      description: "Comprehensive data protection and information security for organizations managing sensitive and mission-critical information assets.",
       challenges: [
-        "24/7 uptime and reliability requirements",
-        "ICS/SCADA system security",
-        "NERC CIP and sector-specific compliance",
-        "Threat intelligence and incident response",
-        "Network segmentation and Zero Trust",
-        "Disaster recovery and business continuity",
+        "Data classification and governance",
+        "Encryption and access controls",
+        "Information security management",
+        "Data loss prevention (DLP)",
+        "Compliance and audit readiness",
+        "Secure data lifecycle management",
       ],
-      link: "/critical-infrastructure",
+      link: "/critical-information",
     },
   ];
 

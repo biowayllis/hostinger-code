@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Hero from "@/components/Hero";
 import FeatureCard from "@/components/FeatureCard";
-import { Shield, Server, Cloud, Lock, Activity, FileCheck, Building2, Hospital, Briefcase, GraduationCap, Landmark, Heart, Zap } from "lucide-react";
+import { Shield, Server, Cloud, Lock, Activity, FileCheck, Building2, Hospital, Briefcase, GraduationCap, Landmark, Heart, Database } from "lucide-react";
 const Index = () => {
   const features = [{
     icon: Server,
@@ -48,8 +48,8 @@ const Index = () => {
     icon: Heart,
     name: "Nonprofits"
   }, {
-    icon: Zap,
-    name: "Critical Infrastructure"
+    icon: Database,
+    name: "Critical Information"
   }];
   return <div>
       <Hero title="Comprehensive Secure IT & Cybersecurity Solutions for a Safer Digital Future" subtitle="Wayllis Systems delivers enterprise-grade IT services, cybersecurity defense, cloud modernization, and managed support that empower organizations to operate securely, efficiently, and with confidence." showBackground={true}>
