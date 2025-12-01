@@ -96,7 +96,7 @@ const Contact = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-primary-foreground mb-1">Location</h3>
-                        <p className="text-primary-foreground/80">Navasota, Texas, USA</p>
+                        <p className="text-primary-foreground/80">Houston, Texas, USA</p>
                       </div>
                     </div>
                   </CardContent>
@@ -153,7 +153,7 @@ const Contact = () => {
                     <Input type="tel" value={formData.phone} onChange={e => setFormData({
                     ...formData,
                     phone: e.target.value
-                  })} placeholder="(123) 456-7890" />
+                  })} placeholder="(555) 123-4567" />
                   </div>
 
                   <div>

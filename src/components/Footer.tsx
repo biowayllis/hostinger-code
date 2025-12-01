@@ -1,63 +1,11 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import Logo from "@/components/Logo";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
 
 const Footer = () => {
-  const { toast } = useToast();
-  const [email, setEmail] = useState("");
-
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !email.includes("@")) {
-      toast({
-        title: "Invalid Email",
-        description: "Please enter a valid email address.",
-        variant: "destructive",
-      });
-      return;
-    }
-    
-    toast({
-      title: "Subscribed!",
-      description: "You'll receive our latest security insights and updates.",
-    });
-    setEmail("");
-  };
-
-  return <footer className="bg-primary text-primary-foreground border-t border-secondary/20">
+  return (
+    <footer className="bg-primary text-primary-foreground border-t border-secondary/20">
       <div className="container mx-auto px-4 py-12">
-        {/* Newsletter Section */}
-        <div className="mb-12 pb-12 border-b border-primary-foreground/10">
-          <div className="max-w-2xl mx-auto text-center">
-            <h3 className="text-2xl font-display font-bold mb-3">
-              Stay Ahead of Cyber Threats
-            </h3>
-            <p className="text-primary-foreground/70 mb-6">
-              Get the latest security insights, industry updates, and expert tips delivered to your inbox.
-            </p>
-            <form onSubmit={handleNewsletterSubmit} className="flex gap-3 max-w-md mx-auto">
-              <Input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                className="bg-primary/40 border-secondary/30 text-primary-foreground placeholder:text-primary-foreground/50"
-              />
-              <Button 
-                type="submit"
-                className="bg-accent text-accent-foreground hover:bg-accent/90 gap-2"
-              >
-                <Send className="w-4 h-4" />
-                Subscribe
-              </Button>
-            </form>
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div>
@@ -99,11 +47,11 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2 text-primary-foreground/70">
                 <Phone className="w-4 h-4 text-accent" />
-                <span>(430) 600-2010</span>
+                <span>(555) 123-4567</span>
               </li>
               <li className="flex items-center gap-2 text-primary-foreground/70">
                 <MapPin className="w-4 h-4 text-accent" />
-                <span>Navasota, Texas, USA</span>
+                <span>Texas, USA</span>
               </li>
             </ul>
           </div>
@@ -113,6 +61,8 @@ const Footer = () => {
           <p>&copy; {new Date().getFullYear()} Wayllis Systems LLC. All rights reserved.</p>
         </div>
       </div>
-    </footer>;
+    </footer>
+  );
 };
+
 export default Footer;
