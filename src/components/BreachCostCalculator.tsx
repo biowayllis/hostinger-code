@@ -4,7 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { Calculator, TrendingUp, AlertTriangle, DollarSign } from "lucide-react";
+import { Calculator, TrendingUp, AlertTriangle, DollarSign, Shield, CheckCircle } from "lucide-react";
 
 const BreachCostCalculator = () => {
   const [records, setRecords] = useState(10000);
@@ -49,6 +49,26 @@ const BreachCostCalculator = () => {
 
   const totalCost = calculateCost();
   const costPerRecord = Math.round(totalCost / records);
+
+  // Calculate with security measures
+  // Security measures reduce detection time by 70% (from industry average 277 days to ~80 days)
+  // Also reduce overall costs through prevention and faster response
+  const secureDetectionTime = Math.max(30, Math.round(detectionTime * 0.3));
+  const secureDetectionMultiplier = 1 + ((secureDetectionTime - 200) / 200) * 0.25;
+  
+  const calculateSecureCost = () => {
+    const industryMult = industryMultipliers[industry] || 1.0;
+    const dataTypeMult = dataTypeMultipliers[dataType] || 1.0;
+    
+    // With security measures: 65% cost reduction through prevention, faster detection, and better response
+    const securityReduction = 0.35;
+    const baseCost = records * baseCostPerRecord * industryMult * dataTypeMult * secureDetectionMultiplier;
+    return Math.round(baseCost * securityReduction);
+  };
+
+  const secureTotalCost = calculateSecureCost();
+  const costSavings = totalCost - secureTotalCost;
+  const savingsPercentage = Math.round((costSavings / totalCost) * 100);
 
   // Calculate breakdown
   const directCosts = Math.round(totalCost * 0.35);
@@ -264,6 +284,235 @@ const BreachCostCalculator = () => {
             </CardContent>
           </Card>
         </div>
+      </div>
+
+      {/* ROI Comparison - With vs Without Security */}
+      <div className="mt-12">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-2 mb-4">
+            <Shield className="w-8 h-8 text-accent" />
+            <h3 className="text-2xl font-display font-bold text-primary-foreground">
+              Prevention ROI: Security Investment vs Breach Cost
+            </h3>
+          </div>
+          <p className="text-primary-foreground/90 max-w-3xl mx-auto">
+            See how implementing comprehensive security measures dramatically reduces breach costs through faster detection, better prevention, and improved incident response.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-3 gap-6">
+          {/* Without Security */}
+          <Card className="border-destructive/40 bg-primary/40 backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="text-center mb-4">
+                <div className="inline-block p-3 bg-destructive/20 rounded-lg mb-3">
+                  <AlertTriangle className="w-8 h-8 text-destructive" />
+                </div>
+                <h4 className="text-xl font-display font-bold text-primary-foreground mb-2">
+                  Without Security Measures
+                </h4>
+                <p className="text-sm text-primary-foreground/70">
+                  Reactive approach, slower detection
+                </p>
+              </div>
+              <div className="space-y-4">
+                <div className="text-center p-4 bg-destructive/10 rounded-lg border border-destructive/20">
+                  <p className="text-sm text-primary-foreground/80 mb-1">Estimated Breach Cost</p>
+                  <p className="text-3xl font-bold text-destructive">{formatCurrency(totalCost)}</p>
+                </div>
+                <div className="space-y-2 text-sm">
+                  <div className="flex items-start gap-2">
+                    <span className="text-destructive mt-0.5">✗</span>
+                    <span className="text-primary-foreground/80">Avg detection time: {detectionTime} days</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="text-destructive mt-0.5">✗</span>
+                    <span className="text-primary-foreground/80">Limited threat visibility</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="text-destructive mt-0.5">✗</span>
+                    <span className="text-primary-foreground/80">Manual incident response</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="text-destructive mt-0.5">✗</span>
+                    <span className="text-primary-foreground/80">Higher regulatory penalties</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="text-destructive mt-0.5">✗</span>
+                    <span className="text-primary-foreground/80">Extended downtime</span>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* With Security */}
+          <Card className="border-accent/40 bg-primary/40 backdrop-blur-sm ring-2 ring-accent/20">
+            <CardContent className="p-6">
+              <div className="text-center mb-4">
+                <div className="inline-block p-3 bg-accent/20 rounded-lg mb-3">
+                  <Shield className="w-8 h-8 text-accent" />
+                </div>
+                <h4 className="text-xl font-display font-bold text-primary-foreground mb-2">
+                  With Security Measures
+                </h4>
+                <p className="text-sm text-primary-foreground/70">
+                  Proactive defense, rapid response
+                </p>
+              </div>
+              <div className="space-y-4">
+                <div className="text-center p-4 bg-accent/10 rounded-lg border border-accent/20">
+                  <p className="text-sm text-primary-foreground/80 mb-1">Estimated Breach Cost</p>
+                  <p className="text-3xl font-bold text-accent">{formatCurrency(secureTotalCost)}</p>
+                </div>
+                <div className="space-y-2 text-sm">
+                  <div className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                    <span className="text-primary-foreground/80">Avg detection time: {secureDetectionTime} days</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                    <span className="text-primary-foreground/80">24/7 monitoring & threat intel</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                    <span className="text-primary-foreground/80">Automated incident response</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                    <span className="text-primary-foreground/80">Compliance readiness</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                    <span className="text-primary-foreground/80">Minimal business disruption</span>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Savings */}
+          <Card className="border-secondary/40 bg-primary/40 backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="text-center mb-4">
+                <div className="inline-block p-3 bg-secondary/20 rounded-lg mb-3">
+                  <DollarSign className="w-8 h-8 text-secondary" />
+                </div>
+                <h4 className="text-xl font-display font-bold text-primary-foreground mb-2">
+                  Your Potential Savings
+                </h4>
+                <p className="text-sm text-primary-foreground/70">
+                  ROI from security investment
+                </p>
+              </div>
+              <div className="space-y-4">
+                <div className="text-center p-4 bg-secondary/10 rounded-lg border border-secondary/20">
+                  <p className="text-sm text-primary-foreground/80 mb-1">Cost Savings</p>
+                  <p className="text-3xl font-bold text-secondary">{formatCurrency(costSavings)}</p>
+                  <p className="text-lg font-semibold text-accent mt-2">{savingsPercentage}% reduction</p>
+                </div>
+                <div className="space-y-3">
+                  <div className="p-3 bg-secondary/5 rounded border border-secondary/20">
+                    <p className="text-xs text-primary-foreground/70 mb-1">Detection Time Improvement</p>
+                    <p className="text-lg font-bold text-primary-foreground">
+                      {Math.round(((detectionTime - secureDetectionTime) / detectionTime) * 100)}% faster
+                    </p>
+                  </div>
+                  <div className="p-3 bg-secondary/5 rounded border border-secondary/20">
+                    <p className="text-xs text-primary-foreground/70 mb-1">Typical Security Investment</p>
+                    <p className="text-lg font-bold text-primary-foreground">
+                      {formatCurrency(Math.round(secureTotalCost * 0.15))} - {formatCurrency(Math.round(secureTotalCost * 0.25))}
+                    </p>
+                    <p className="text-xs text-primary-foreground/60 mt-1">Annual program cost estimate</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Security Measures Included */}
+        <Card className="mt-8 border-border bg-primary/40 backdrop-blur-sm">
+          <CardContent className="p-6">
+            <h4 className="text-lg font-semibold text-primary-foreground mb-4 text-center">
+              What's Included in Comprehensive Security Measures
+            </h4>
+            <div className="grid md:grid-cols-3 gap-6">
+              <div>
+                <h5 className="font-semibold text-accent mb-3 flex items-center gap-2">
+                  <Shield className="w-4 h-4" />
+                  Prevention & Detection
+                </h5>
+                <ul className="space-y-2 text-sm text-primary-foreground/80">
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>24/7 security monitoring (SOC)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>Advanced threat detection (EDR/XDR)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>Data loss prevention (DLP)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>Vulnerability management</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h5 className="font-semibold text-accent mb-3 flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4" />
+                  Response & Recovery
+                </h5>
+                <ul className="space-y-2 text-sm text-primary-foreground/80">
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>Incident response plan</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>Automated containment</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>Forensic analysis capabilities</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>Business continuity planning</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h5 className="font-semibold text-accent mb-3 flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4" />
+                  Compliance & Governance
+                </h5>
+                <ul className="space-y-2 text-sm text-primary-foreground/80">
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>Security policies & procedures</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>Employee security training</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>Regulatory compliance support</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
+                    <span>Regular security assessments</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       <div className="mt-8 p-6 bg-accent/10 border border-accent/20 rounded-lg">
