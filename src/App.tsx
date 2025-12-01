@@ -17,6 +17,7 @@ import CriticalInformation from "./pages/CriticalInformation";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ScrollProgress from "./components/ScrollProgress";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <div className="min-h-screen flex flex-col">
+          <ScrollProgress />
           <Navbar />
           <main className="flex-grow pt-16">
             <Routes>
