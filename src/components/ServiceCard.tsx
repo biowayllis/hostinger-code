@@ -13,7 +13,7 @@ interface ServiceCardProps {
 
 const ServiceCard = ({ icon: Icon, title, description, features, link }: ServiceCardProps) => {
   return (
-    <Card className="group border-secondary/30 hover:border-secondary transition-all duration-300 hover:shadow-glow-primary bg-primary/40 backdrop-blur-sm h-full">
+    <Card className="group border-secondary/30 hover:border-secondary transition-all duration-300 hover:shadow-glow-primary bg-primary/40 backdrop-blur-sm h-full hover:scale-[1.02]">
       <CardContent className="p-6 flex flex-col h-full">
         <div className="mb-4 inline-block p-3 bg-accent/20 rounded-lg group-hover:bg-accent/30 transition-colors w-fit">
           <Icon className="w-8 h-8 text-accent" />
