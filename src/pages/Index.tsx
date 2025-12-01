@@ -52,12 +52,12 @@ const Index = () => {
       <Hero title="Comprehensive Secure IT & Cybersecurity Solutions for a Safer Digital Future" subtitle="Wayllis Systems delivers enterprise-grade IT services, cybersecurity defense, cloud modernization, and managed support that empower organizations to operate securely, efficiently, and with confidence." showBackground={true}>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link to="/consultation">
-            <Button size="lg" className="shadow-glow-accent bg-[#d3daeb] text-[#0f0e0e]">
+            <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-glow-accent">
               Book Consultation
             </Button>
           </Link>
           <Link to="/services">
-            <Button size="lg" variant="outline" className="border-primary-foreground text-[#1e7e9b] bg-white/[0.84]">
+            <Button size="lg" variant="outline">
               Explore Services
             </Button>
           </Link>
@@ -128,7 +128,7 @@ const Index = () => {
           </div>
           <div className="text-center mt-8">
             <Link to="/industries">
-              <Button variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
+              <Button variant="outline">
                 View All Industries
               </Button>
             </Link>
