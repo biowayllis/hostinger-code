@@ -14,6 +14,8 @@ import Federal from "./pages/Federal";
 import Contact from "./pages/Contact";
 import Consultation from "./pages/Consultation";
 import CriticalInformation from "./pages/CriticalInformation";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -43,6 +45,8 @@ const App = () => (
               <Route path="/federal" element={<Federal />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/consultation" element={<Consultation />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-of-service" element={<TermsOfService />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
