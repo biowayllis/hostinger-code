@@ -8,7 +8,8 @@ const Federal = () => {
       <Hero
         title="Federal Contracting"
         subtitle="SAM-registered IT and cybersecurity services provider supporting federal agencies and prime contractors."
-        variant="compact"
+        showBackground={true}
+        backgroundTheme="federal"
       />
 
       <section className="py-20 bg-background">

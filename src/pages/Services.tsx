@@ -88,7 +88,8 @@ const Services = () => {
       <Hero
         title="Comprehensive IT Services"
         subtitle="From managed IT to advanced cybersecurity, we deliver the full spectrum of technology solutions your organization needs to thrive."
-        variant="compact"
+        showBackground={true}
+        backgroundTheme="services"
       />
 
       <section className="py-20 bg-background">
