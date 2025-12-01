@@ -63,7 +63,8 @@ const Cybersecurity = () => {
       <Hero
         title="Cybersecurity & Threat Protection"
         subtitle="Defend your organization against evolving cyber threats with enterprise-grade security solutions and expert threat intelligence."
-        variant="compact"
+        showBackground={true}
+        backgroundTheme="cybersecurity"
       />
 
       <section className="py-20 bg-background">
